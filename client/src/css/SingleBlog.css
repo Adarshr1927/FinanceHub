@@ -1,0 +1,37 @@
+.single-blog-header {
+  text-align: center;
+  padding: 60px 8% 30px 8%;
+  background: linear-gradient(180deg, #fff 0%, #fff7f7 100%);
+}
+
+.single-blog-category {
+  color: var(--color-primary);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+.single-blog-header h1 {
+  font-size: 2rem;
+  margin: 12px 0;
+  max-width: 750px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.single-blog-meta {
+  color: var(--color-text-light);
+  font-size: 0.9rem;
+}
+
+.single-blog-content .container {
+  max-width: 750px;
+  font-size: 1.02rem;
+  color: var(--color-text-dark);
+  line-height: 1.8;
+}
+
+.single-blog-back {
+  text-align: center;
+  margin-top: 40px;
+}

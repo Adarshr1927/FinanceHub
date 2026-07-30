@@ -1,0 +1,77 @@
+.timeline {
+  display: flex;
+  justify-content: space-between;
+  max-width: 700px;
+  margin: 40px auto;
+}
+
+.timeline-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  position: relative;
+}
+
+.timeline-icon-wrapper {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  justify-content: center;
+  position: relative;
+}
+
+.timeline-icon {
+  font-size: 32px !important;
+  z-index: 2;
+  background-color: var(--color-white);
+}
+
+.icon-completed {
+  color: var(--color-primary);
+}
+
+.icon-pending {
+  color: var(--color-border);
+}
+
+.icon-rejected {
+  color: #d93025;
+}
+
+.timeline-line {
+  position: absolute;
+  height: 3px;
+  background-color: var(--color-border);
+  width: 100%;
+  left: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+}
+
+.line-completed {
+  background-color: var(--color-primary);
+}
+
+.timeline-label {
+  margin-top: 10px;
+  font-size: 0.8rem;
+  color: var(--color-text-light);
+  text-align: center;
+}
+
+.timeline-label-active {
+  margin-top: 10px;
+  font-size: 0.8rem;
+  color: var(--color-primary);
+  font-weight: 600;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .timeline {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+}

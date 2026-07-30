@@ -1,0 +1,123 @@
+.hero-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 70px 8%;
+  background: linear-gradient(180deg, #fff 0%, #fff7f7 100%);
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.hero-content {
+  max-width: 560px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.hero-title {
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 20px;
+}
+
+.hero-title span {
+  color: var(--color-primary);
+}
+
+.hero-subtitle {
+  color: var(--color-text-light);
+  font-size: 1.05rem;
+  margin-bottom: 32px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 48px;
+}
+
+.btn-outline-link {
+  padding: 12px 26px;
+  border-radius: var(--button-radius);
+  border: 2px solid var(--color-text-dark);
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-outline-link:hover {
+  background-color: var(--color-text-dark);
+  color: var(--color-white);
+}
+
+.hero-stats {
+  display: flex;
+  gap: 40px;
+}
+
+.hero-stats h3 {
+  font-size: 1.5rem;
+  color: var(--color-primary);
+}
+
+.hero-stats p {
+  color: var(--color-text-light);
+  font-size: 0.85rem;
+}
+
+.hero-image {
+  position: relative;
+  width: 380px;
+  height: 340px;
+  background: linear-gradient(135deg, var(--color-primary) 0%, #ff7b7b 100%);
+  border-radius: 24px;
+  flex-shrink: 0;
+}
+
+.hero-card-1, .hero-card-2 {
+  position: absolute;
+  background-color: var(--color-white);
+  padding: 16px 20px;
+  border-radius: 14px;
+  box-shadow: var(--shadow-soft);
+}
+
+.hero-card-1 {
+  top: 40px;
+  left: -30px;
+}
+
+.hero-card-2 {
+  bottom: 40px;
+  right: -20px;
+}
+
+.hero-card-1 p, .hero-card-2 p {
+  font-size: 0.75rem;
+  color: var(--color-text-light);
+}
+
+.hero-card-1 h4, .hero-card-2 h4 {
+  color: var(--color-text-dark);
+  font-size: 1.2rem;
+}
+
+@media (max-width: 900px) {
+  .hero-section {
+    flex-direction: column;
+  }
+  .hero-image {
+    width: 100%;
+  }
+}

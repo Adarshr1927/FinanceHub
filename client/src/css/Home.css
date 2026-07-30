@@ -1,0 +1,71 @@
+.section-gray {
+  background-color: var(--color-bg-light);
+}
+
+.how-it-works-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 28px;
+}
+
+.how-it-works-card {
+  text-align: center;
+  padding: 20px;
+}
+
+.how-step-number {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  margin: 0 auto 16px auto;
+}
+
+.how-it-works-card h4 {
+  margin-bottom: 8px;
+}
+
+.how-it-works-card p {
+  color: var(--color-text-light);
+  font-size: 0.9rem;
+}
+
+.emi-cta {
+  text-align: center;
+  margin-top: 36px;
+}
+
+.newsletter-section {
+  background-color: var(--color-text-dark);
+  color: var(--color-white);
+  text-align: center;
+  border-radius: 24px;
+  max-width: 1200px;
+  margin: 0 auto 60px auto;
+}
+
+.newsletter-section p {
+  color: #c9ccd3;
+  margin: 12px 0 28px 0;
+}
+
+.newsletter-form {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.newsletter-form input {
+  padding: 12px 18px;
+  border-radius: var(--button-radius);
+  border: none;
+  width: 300px;
+  max-width: 80vw;
+  font-family: inherit;
+}

@@ -1,0 +1,14 @@
+.not-found {
+  text-align: center;
+  padding: 100px 6%;
+}
+
+.not-found h1 {
+  font-size: 5rem;
+  color: var(--color-primary);
+}
+
+.not-found p {
+  color: var(--color-text-light);
+  margin: 16px 0 28px 0;
+}

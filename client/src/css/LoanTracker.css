@@ -1,0 +1,52 @@
+.tracker-form {
+  display: flex;
+  gap: 12px;
+  max-width: 500px;
+  margin: 0 auto 20px auto;
+  flex-wrap: wrap;
+}
+
+.tracker-form input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  font-family: inherit;
+  min-width: 200px;
+}
+
+.tracker-form input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.tracker-error {
+  text-align: center;
+  color: #d93025;
+  margin-bottom: 20px;
+}
+
+.tracker-result {
+  max-width: 800px;
+  margin: 30px auto 0 auto;
+  background-color: var(--color-bg-light);
+  border-radius: var(--card-radius);
+  padding: 32px;
+}
+
+.tracker-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 20px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.tracker-summary p {
+  color: var(--color-text-light);
+  font-size: 0.8rem;
+}
+
+.tracker-status {
+  color: var(--color-primary);
+}

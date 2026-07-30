@@ -1,0 +1,89 @@
+.about-intro {
+  max-width: 800px;
+  text-align: center;
+  font-size: 1.05rem;
+  color: var(--color-text-light);
+}
+
+.mission-vision-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px;
+}
+
+.mission-card {
+  background-color: var(--color-white);
+  border-radius: var(--card-radius);
+  padding: 32px;
+  border: 1px solid var(--color-border);
+}
+
+.mission-card h3 {
+  color: var(--color-primary);
+  margin-bottom: 12px;
+}
+
+.value-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--card-radius);
+  padding: 26px;
+  border-left: 4px solid var(--color-primary);
+}
+
+.value-card h4 {
+  margin-bottom: 8px;
+}
+
+.value-card p {
+  color: var(--color-text-light);
+  font-size: 0.9rem;
+}
+
+.team-card {
+  text-align: center;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--card-radius);
+  padding: 28px 20px;
+}
+
+.team-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+  font-size: 1.4rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px auto;
+}
+
+.team-card p {
+  color: var(--color-text-light);
+  font-size: 0.85rem;
+}
+
+.stats-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+  text-align: center;
+  background-color: var(--color-text-dark);
+  border-radius: 24px;
+  max-width: 1200px;
+  margin: 0 auto 60px auto;
+}
+
+.stat-box h2 {
+  color: var(--color-primary);
+  font-size: 2rem;
+}
+
+.stat-box p {
+  color: #c9ccd3;
+  margin-top: 6px;
+}

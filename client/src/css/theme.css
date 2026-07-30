@@ -1,0 +1,87 @@
+/* ================================
+   GLOBAL THEME VARIABLES
+   These CSS variables define our color palette, spacing and
+   typography so every component stays visually consistent.
+================================ */
+
+:root {
+  /* Colors */
+  --color-primary: #e53946; /* Soft red accent color */
+  --color-primary-dark: #c72c38;
+  --color-primary-light: #fdeceb;
+  --color-text-dark: #1f2229;
+  --color-text-light: #6b7280;
+  --color-white: #ffffff;
+  --color-bg-light: #faf9fb;
+  --color-border: #eceef1;
+
+  /* Spacing */
+  --section-padding: 80px 8%;
+  --card-radius: 16px;
+  --button-radius: 10px;
+
+  /* Shadows */
+  --shadow-soft: 0 8px 24px rgba(31, 34, 41, 0.08);
+  --shadow-hover: 0 14px 32px rgba(229, 57, 70, 0.18);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  color: var(--color-text-dark);
+  background-color: var(--color-white);
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Reusable utility classes */
+.section {
+  padding: var(--section-padding);
+}
+
+.section-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: var(--color-text-light);
+  max-width: 600px;
+  margin: 0 auto 48px auto;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --section-padding: 50px 6%;
+  }
+
+  .section-title {
+    font-size: 1.6rem;
+  }
+}

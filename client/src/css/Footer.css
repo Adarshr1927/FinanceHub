@@ -1,0 +1,79 @@
+/* Footer styling */
+
+.footer {
+  background-color: #191b20;
+  color: #c9ccd3;
+  margin-top: 60px;
+}
+
+.footer-container {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 60px 6% 30px 6%;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.3fr;
+  gap: 32px;
+}
+
+.footer-logo {
+  color: var(--color-white);
+  font-size: 1.4rem;
+  margin-bottom: 14px;
+}
+
+.footer-logo span {
+  color: var(--color-primary);
+}
+
+.footer-column h4 {
+  color: var(--color-white);
+  margin-bottom: 16px;
+  font-size: 1.05rem;
+}
+
+.footer-column ul li {
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+}
+
+.footer-column ul li a:hover {
+  color: var(--color-primary);
+}
+
+.footer-socials {
+  display: flex;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.footer-socials a {
+  color: var(--color-white);
+  background-color: #2a2d34;
+  padding: 8px;
+  border-radius: 50%;
+  display: flex;
+  transition: background-color 0.2s ease;
+}
+
+.footer-socials a:hover {
+  background-color: var(--color-primary);
+}
+
+.footer-bottom {
+  text-align: center;
+  padding: 18px 0;
+  border-top: 1px solid #2a2d34;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 900px) {
+  .footer-container {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 550px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+  }
+}

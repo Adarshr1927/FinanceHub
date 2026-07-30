@@ -1,0 +1,112 @@
+.score-range-bar {
+  display: flex;
+  border-radius: 12px;
+  overflow: hidden;
+  text-align: center;
+}
+
+.range-segment {
+  flex: 1;
+  padding: 18px 8px;
+  color: var(--color-white);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.range-poor { background-color: #d93025; }
+.range-fair { background-color: #e8710a; }
+.range-good { background-color: #f9ab00; }
+.range-verygood { background-color: #7cb342; }
+.range-excellent { background-color: #1e8e3e; }
+
+.factor-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--card-radius);
+  padding: 24px;
+}
+
+.factor-weight {
+  display: inline-block;
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin: 8px 0 12px 0;
+}
+
+.factor-card p {
+  color: var(--color-text-light);
+  font-size: 0.9rem;
+}
+
+.tips-list {
+  max-width: 700px;
+}
+
+.tips-list li {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  padding: 16px 20px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  position: relative;
+  padding-left: 44px;
+}
+
+.tips-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 16px;
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.credit-score-form {
+  max-width: 450px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.form-group input, .form-group select, .form-group textarea {
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.error-text {
+  color: #d93025;
+  font-size: 0.8rem;
+}
+
+.score-result {
+  text-align: center;
+  margin-top: 36px;
+}
+
+.score-result h2 {
+  font-size: 3rem;
+  margin: 10px 0;
+}
