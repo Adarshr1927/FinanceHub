@@ -19,12 +19,37 @@ const errorHandler = require("./middleware/errorHandler");
 const app = express();
 
 // Middleware
-app.use(cors()); // Allows our React frontend (different port) to call this API
+// Allow configured frontend origins in production (comma-separated CLIENT_URL),
+// or all origins when CLIENT_URL is not set.
+const allowedOrigins = (process.env.CLIENT_URL || "")
+  .split(",")
+  .map((origin) => origin.trim().replace(/\/+$/, ""))
+  .filter(Boolean);
+
+app.use(
+  cors(
+    allowedOrigins.length > 0
+      ? {
+          origin: (origin, callback) => {
+            if (!origin || allowedOrigins.includes(origin)) {
+              callback(null, true);
+            } else {
+              callback(new Error("Not allowed by CORS"));
+            }
+          },
+        }
+      : undefined
+  )
+);
 app.use(express.json()); // Allows us to read JSON data sent in request bodies
 
-// Simple health check route
+// Simple health check routes
 app.get("/", (req, res) => {
   res.send("FinanceHub API is running...");
+});
+
+app.get("/api/health", (req, res) => {
+  res.status(200).json({ status: "ok", service: "financehub-api" });
 });
 
 // Mount our routes

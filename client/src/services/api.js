@@ -4,9 +4,13 @@
 
 import axios from "axios";
 
+const rawApiUrl = (
+  import.meta.env.VITE_API_URL || "http://localhost:5000"
+).replace(/\/+$/, "");
+
 const api = axios.create({
-  // In development, our backend runs on port 5000
-  baseURL: "http://localhost:5000/api",
+  // Uses VITE_API_URL in production (e.g. Render URL) and falls back to localhost in development
+  baseURL: rawApiUrl.endsWith("/api") ? rawApiUrl : `${rawApiUrl}/api`,
   headers: {
     "Content-Type": "application/json",
   },
