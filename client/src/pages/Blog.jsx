@@ -1,6 +1,3 @@
-// Blog Page
-// Displays all blog posts with search and category filtering + pagination
-
 import { useState, useEffect } from "react";
 import BlogCard from "../components/BlogCard.jsx";
 import SearchBar from "../components/SearchBar.jsx";
@@ -20,14 +17,13 @@ const Blog = () => {
   const [activeCategory, setActiveCategory] = useState("All");
   const [currentPage, setCurrentPage] = useState(1);
 
-  // Fetch blogs whenever the search term changes (debounced-ish via useEffect dependency)
   useEffect(() => {
     const fetchBlogs = async () => {
       setLoading(true);
       try {
-        const response = await api.get(`/blogs?search=${searchTerm}`);
-        setBlogs(response.data.data);
-        setCurrentPage(1); // reset to first page on new search
+        const response = await api.get(`/blogs?search=${encodeURIComponent(searchTerm)}`);
+        setBlogs(response.data.data || []);
+        setCurrentPage(1);
       } catch (error) {
         console.log("Error fetching blogs:", error.message);
       } finally {
@@ -35,16 +31,13 @@ const Blog = () => {
       }
     };
 
-    // Small delay to avoid firing an API call on every single keystroke
-    const timer = setTimeout(fetchBlogs, 400);
+    const timer = setTimeout(fetchBlogs, 350);
     return () => clearTimeout(timer);
   }, [searchTerm]);
 
-  // Apply category filter on the frontend (in addition to backend search)
   const filteredBlogs =
     activeCategory === "All" ? blogs : blogs.filter((blog) => blog.category === activeCategory);
 
-  // Pagination logic
   const totalPages = Math.ceil(filteredBlogs.length / BLOGS_PER_PAGE);
   const paginatedBlogs = filteredBlogs.slice(
     (currentPage - 1) * BLOGS_PER_PAGE,
@@ -54,47 +47,60 @@ const Blog = () => {
   return (
     <main>
       <section className="page-header">
-        <h1>Finance Blog</h1>
-        <p>Practical guides and tips to help you make smarter financial decisions.</p>
+        <div className="page-header-inner">
+          <span className="page-header-kicker">Resources & Guides</span>
+          <h1>FinanceHub Journal</h1>
+          <p>Practical guides on personal loans, credit health, and repayment planning.</p>
+        </div>
       </section>
 
       <section className="section">
-        <SearchBar
-          value={searchTerm}
-          onChange={setSearchTerm}
-          placeholder="Search blogs by title or keyword..."
-        />
+        <div className="container">
+          <SearchBar
+            value={searchTerm}
+            onChange={setSearchTerm}
+            placeholder="Search articles by title or keyword..."
+          />
 
-        <div className="blog-categories">
-          {categories.map((category) => (
-            <button
-              key={category}
-              className={`category-chip ${activeCategory === category ? "category-chip-active" : ""}`}
-              onClick={() => setActiveCategory(category)}
-            >
-              {category}
-            </button>
-          ))}
+          <div className="blog-categories">
+            {categories.map((category) => (
+              <button
+                key={category}
+                type="button"
+                className={`category-chip ${
+                  activeCategory === category ? "category-chip-active" : ""
+                }`}
+                onClick={() => {
+                  setActiveCategory(category);
+                  setCurrentPage(1);
+                }}
+              >
+                {category}
+              </button>
+            ))}
+          </div>
+
+          {loading ? (
+            <Loader message="Loading articles..." />
+          ) : paginatedBlogs.length > 0 ? (
+            <>
+              <div className="card-grid-3">
+                {paginatedBlogs.map((blog) => (
+                  <BlogCard key={blog._id} blog={blog} />
+                ))}
+              </div>
+              <Pagination
+                currentPage={currentPage}
+                totalPages={totalPages}
+                onPageChange={setCurrentPage}
+              />
+            </>
+          ) : (
+            <p className="section-subtitle section-subtitle-center">
+              No articles found matching your search.
+            </p>
+          )}
         </div>
-
-        {loading ? (
-          <Loader message="Loading blogs..." />
-        ) : paginatedBlogs.length > 0 ? (
-          <>
-            <div className="container card-grid">
-              {paginatedBlogs.map((blog) => (
-                <BlogCard key={blog._id} blog={blog} />
-              ))}
-            </div>
-            <Pagination
-              currentPage={currentPage}
-              totalPages={totalPages}
-              onPageChange={setCurrentPage}
-            />
-          </>
-        ) : (
-          <p className="section-subtitle">No blogs found matching your search.</p>
-        )}
       </section>
     </main>
   );

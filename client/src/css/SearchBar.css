@@ -2,12 +2,18 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  background-color: var(--color-bg-light);
-  border: 1px solid var(--color-border);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border-strong);
   border-radius: var(--button-radius);
-  padding: 12px 16px;
-  max-width: 420px;
-  margin: 0 auto 40px auto;
+  padding: 10px 14px;
+  max-width: 440px;
+  margin: 0 auto 24px auto;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.search-bar:focus-within {
+  border-color: var(--color-primary);
+  box-shadow: var(--focus-ring);
 }
 
 .search-icon {
@@ -19,6 +25,6 @@
   outline: none;
   background: transparent;
   width: 100%;
-  font-size: 0.95rem;
-  font-family: inherit;
+  font-size: 0.94rem;
+  color: var(--color-text-dark);
 }

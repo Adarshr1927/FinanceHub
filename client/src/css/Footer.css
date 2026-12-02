@@ -1,69 +1,110 @@
-/* Footer styling */
+/* Obsidian Fintech Footer */
 
 .footer {
-  background-color: #191b20;
-  color: #c9ccd3;
-  margin-top: 60px;
+  background-color: var(--color-ink);
+  color: #94a3b8;
+  border-top: 1px solid #1e293b;
 }
 
 .footer-container {
-  max-width: 1300px;
-  margin: 0 auto;
-  padding: 60px 6% 30px 6%;
+  padding: 56px 24px 40px 24px;
   display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr 1.3fr;
-  gap: 32px;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 36px;
 }
 
 .footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
   color: var(--color-white);
-  font-size: 1.4rem;
+  font-size: 1.18rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   margin-bottom: 14px;
 }
 
-.footer-logo span {
-  color: var(--color-primary);
+.footer-logo-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer-logo span span {
+  color: #2dd4bf;
+}
+
+.footer-brand p {
+  font-size: 0.88rem;
+  line-height: 1.65;
+  max-width: 320px;
 }
 
 .footer-column h4 {
   color: var(--color-white);
-  margin-bottom: 16px;
-  font-size: 1.05rem;
+  margin-bottom: 14px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
 
 .footer-column ul li {
   margin-bottom: 10px;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
+}
+
+.footer-column ul li a {
+  transition: color 0.15s ease;
 }
 
 .footer-column ul li a:hover {
-  color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.footer-muted {
+  color: #64748b;
 }
 
 .footer-socials {
   display: flex;
-  gap: 14px;
+  gap: 10px;
   margin-top: 18px;
 }
 
 .footer-socials a {
-  color: var(--color-white);
-  background-color: #2a2d34;
-  padding: 8px;
-  border-radius: 50%;
-  display: flex;
-  transition: background-color 0.2s ease;
+  color: #cbd5e1;
+  background-color: #162032;
+  border: 1px solid #23314a;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.15s ease, color 0.15s ease;
 }
 
 .footer-socials a:hover {
-  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-white);
 }
 
 .footer-bottom {
-  text-align: center;
-  padding: 18px 0;
-  border-top: 1px solid #2a2d34;
-  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px 24px;
+  border-top: 1px solid #1e293b;
+  font-size: 0.82rem;
+  color: #64748b;
 }
 
 @media (max-width: 900px) {
@@ -75,5 +116,10 @@
 @media (max-width: 550px) {
   .footer-container {
     grid-template-columns: 1fr;
+    padding: 40px 18px 28px 18px;
+  }
+
+  .footer-bottom {
+    padding: 16px 18px;
   }
 }

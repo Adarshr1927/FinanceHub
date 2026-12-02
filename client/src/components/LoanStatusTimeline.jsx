@@ -1,18 +1,12 @@
-// Reusable Loan Status Timeline Component
-// Displays a horizontal/vertical progress timeline based on the current loan status
-
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import RadioButtonUncheckedIcon from "@mui/icons-material/RadioButtonUnchecked";
 import CancelIcon from "@mui/icons-material/Cancel";
 import "../css/LoanStatusTimeline.css";
 
-// The normal journey a loan application goes through
 const NORMAL_STEPS = ["Submitted", "Under Verification", "Approved", "Disbursed"];
 
 const LoanStatusTimeline = ({ status }) => {
-  // Special case: if the loan was rejected, we show a different timeline
   const isRejected = status === "Rejected";
-
   const steps = isRejected ? ["Submitted", "Under Verification", "Rejected"] : NORMAL_STEPS;
   const currentIndex = steps.indexOf(status);
 
@@ -34,7 +28,6 @@ const LoanStatusTimeline = ({ status }) => {
                 <RadioButtonUncheckedIcon className="timeline-icon icon-pending" />
               )}
 
-              {/* Connecting line, not shown after the last step */}
               {index !== steps.length - 1 && (
                 <div className={`timeline-line ${index < currentIndex ? "line-completed" : ""}`} />
               )}

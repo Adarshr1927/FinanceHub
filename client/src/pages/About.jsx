@@ -1,14 +1,11 @@
-// About Page
-// Company introduction, mission, vision, values, team and statistics
-
 import "../css/About.css";
 import "../css/PageHeader.css";
 
 const values = [
-  { title: "Transparency", description: "No hidden charges, ever. What you see is what you pay." },
-  { title: "Integrity", description: "We always act in the best interest of our customers." },
-  { title: "Innovation", description: "We use technology to make lending faster and simpler." },
-  { title: "Customer First", description: "Every decision we make starts with our customers' needs." },
+  { title: "Transparency", description: "Clear interest rates, EMI schedules, and fees upfront — zero hidden charges." },
+  { title: "Integrity", description: "Responsible lending thresholds designed around sustainable repayment." },
+  { title: "Speed", description: "Automated underwriting and digital verification built to save days of paperwork." },
+  { title: "Customer First", description: "Dedicated support and live application tracking at every step." },
 ];
 
 const team = [
@@ -22,83 +19,101 @@ const stats = [
   { value: "2 Lakh+", label: "Customers Served" },
   { value: "₹500 Cr+", label: "Loans Disbursed" },
   { value: "50+", label: "Cities Covered" },
-  { value: "4.8/5", label: "Average Rating" },
+  { value: "4.8 / 5", label: "Average Rating" },
 ];
 
 const About = () => {
   return (
     <main>
       <section className="page-header">
-        <h1>About FinanceHub</h1>
-        <p>Making personal finance simple, transparent and accessible for everyone.</p>
-      </section>
-
-      {/* Company Introduction */}
-      <section className="section">
-        <div className="container about-intro">
+        <div className="page-header-inner">
+          <span className="page-header-kicker">About Us</span>
+          <h1>Making personal credit clear and accessible.</h1>
           <p>
-            FinanceHub was founded with a simple mission - to make borrowing money as easy and
-            transparent as possible. We combine modern technology with a customer-first approach
-            to deliver personal loans that are fast, fair and completely paperless.
+            FinanceHub combines automated underwriting with human support to deliver personal loans
+            that are fast, transparent, and paperless.
           </p>
         </div>
       </section>
 
-      {/* Mission & Vision */}
-      <section className="section section-gray">
+      <section className="section">
         <div className="container mission-vision-grid">
           <div className="mission-card">
-            <h3>Our Mission</h3>
+            <span className="section-eyebrow">Mission</span>
+            <h3>Fair credit without friction</h3>
             <p>
-              To provide fast, fair and transparent access to credit for every individual,
-              regardless of their financial background.
+              To provide fast, predictable, and transparent access to personal credit for salaried
+              and self-employed individuals across India.
             </p>
           </div>
           <div className="mission-card">
-            <h3>Our Vision</h3>
+            <span className="section-eyebrow">Vision</span>
+            <h3>India's most trusted digital lender</h3>
             <p>
-              To become India's most trusted digital lending platform, empowering millions
-              to achieve their financial goals.
+              To set the standard for honest borrower disclosures, showing total interest and true
+              repayment cost before every commitment.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Values */}
-      <section className="section">
-        <h2 className="section-title">Our Values</h2>
-        <div className="container card-grid">
-          {values.map((value) => (
-            <div className="value-card" key={value.title}>
-              <h4>{value.title}</h4>
-              <p>{value.description}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Team */}
       <section className="section section-gray">
-        <h2 className="section-title">Meet Our Team</h2>
-        <div className="container card-grid">
-          {team.map((member) => (
-            <div className="team-card" key={member.name}>
-              <div className="team-avatar">{member.name.charAt(0)}</div>
-              <h4>{member.name}</h4>
-              <p>{member.role}</p>
+        <div className="container">
+          <div className="section-header-row">
+            <div>
+              <span className="section-eyebrow">Principles</span>
+              <h2 className="section-title">What guides every decision</h2>
             </div>
-          ))}
+          </div>
+
+          <div className="card-grid">
+            {values.map((value) => (
+              <div className="value-card" key={value.title}>
+                <h4>{value.title}</h4>
+                <p>{value.description}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Statistics */}
-      <section className="section stats-section">
-        {stats.map((stat) => (
-          <div className="stat-box" key={stat.label}>
-            <h2>{stat.value}</h2>
-            <p>{stat.label}</p>
+      <section className="section">
+        <div className="container">
+          <div className="section-header-row">
+            <div>
+              <span className="section-eyebrow">Leadership</span>
+              <h2 className="section-title">Meet the team</h2>
+            </div>
           </div>
-        ))}
+
+          <div className="card-grid">
+            {team.map((member) => (
+              <div className="team-card" key={member.name}>
+                <div className="team-avatar">
+                  {member.name
+                    .split(" ")
+                    .map((n) => n[0])
+                    .join("")}
+                </div>
+                <h4>{member.name}</h4>
+                <p>{member.role}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section" style={{ paddingTop: 0 }}>
+        <div className="container">
+          <div className="stats-section">
+            {stats.map((stat) => (
+              <div className="stat-box" key={stat.label}>
+                <h2 className="tabular-nums">{stat.value}</h2>
+                <p>{stat.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
     </main>
   );

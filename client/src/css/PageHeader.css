@@ -1,35 +1,74 @@
-/* Shared header styling used across multiple inner pages */
+/* Editorial Page Header shared across inner pages */
 
 .page-header {
-  background: linear-gradient(180deg, #fff 0%, #fff7f7 100%);
-  text-align: center;
-  padding: 60px 8% 40px 8%;
+  background-color: var(--color-bg-light);
+  border-bottom: 1px solid var(--color-border);
+  padding: 44px 0 36px 0;
+}
+
+.page-header-inner {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.page-header-kicker {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-primary);
+  margin-bottom: 8px;
 }
 
 .page-header h1 {
-  font-size: 2.2rem;
-  margin-bottom: 12px;
+  font-size: 2.1rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.18;
+  color: var(--color-ink);
+  margin-bottom: 10px;
 }
 
 .page-header p {
   color: var(--color-text-light);
-  max-width: 600px;
-  margin: 0 auto;
+  font-size: 1rem;
+  max-width: 620px;
 }
 
 .emi-info-box {
-  max-width: 850px;
-  margin: 40px auto 0 auto;
+  max-width: 960px;
+  margin: 32px auto 0 auto;
   background-color: var(--color-bg-light);
-  padding: 28px;
+  border: 1px solid var(--color-border);
+  padding: 24px 28px;
   border-radius: var(--card-radius);
 }
 
 .emi-info-box h3 {
-  margin-bottom: 10px;
+  font-size: 1.05rem;
+  margin-bottom: 8px;
+  color: var(--color-ink);
 }
 
 .emi-info-box p {
   color: var(--color-text-light);
   font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+@media (max-width: 768px) {
+  .page-header {
+    padding: 32px 0 28px 0;
+  }
+
+  .page-header-inner {
+    padding: 0 18px;
+  }
+
+  .page-header h1 {
+    font-size: 1.65rem;
+  }
 }

@@ -1,41 +1,73 @@
 /* ================================
-   GLOBAL THEME VARIABLES
-   These CSS variables define our color palette, spacing and
-   typography so every component stays visually consistent.
-================================ */
+   FINANCEHUB DESIGN SYSTEM TOKENS
+   Clean, high-trust fintech palette, crisp hairlines, tabular numerals
+   ================================ */
 
 :root {
-  /* Colors */
-  --color-primary: #e53946; /* Soft red accent color */
-  --color-primary-dark: #c72c38;
-  --color-primary-light: #fdeceb;
-  --color-text-dark: #1f2229;
-  --color-text-light: #6b7280;
+  /* Brand & Ink */
+  --color-ink: #0b1220;
+  --color-text-dark: #0f172a;
+  --color-text-body: #334155;
+  --color-text-light: #64748b;
+
+  /* Primary Fintech Accent (Deep Teal-Emerald) */
+  --color-primary: #0f766e;
+  --color-primary-dark: #115e59;
+  --color-primary-light: #f0fdfa;
+  --color-primary-border: #99f6e4;
+
+  /* Semantic Status */
+  --color-success: #059669;
+  --color-success-bg: #ecfdf5;
+  --color-warning: #d97706;
+  --color-warning-bg: #fffbeb;
+  --color-danger: #dc2626;
+  --color-danger-bg: #fef2f2;
+
+  /* Surfaces & Borders */
   --color-white: #ffffff;
-  --color-bg-light: #faf9fb;
-  --color-border: #eceef1;
+  --color-bg-light: #f8fafc;
+  --color-bg-subtle: #f1f5f9;
+  --color-border: #e2e8f0;
+  --color-border-strong: #cbd5e1;
 
-  /* Spacing */
-  --section-padding: 80px 8%;
-  --card-radius: 16px;
-  --button-radius: 10px;
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* Shadows */
-  --shadow-soft: 0 8px 24px rgba(31, 34, 41, 0.08);
-  --shadow-hover: 0 14px 32px rgba(229, 57, 70, 0.18);
+  /* Layout & Radii */
+  --container-max: 1180px;
+  --section-padding: 72px 0;
+  --card-radius: 12px;
+  --button-radius: 8px;
+
+  /* Elevation */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-soft: 0 4px 16px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
+  --shadow-elevated: 0 16px 36px -8px rgba(15, 23, 42, 0.1), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
+  --focus-ring: 0 0 0 3px rgba(15, 118, 110, 0.14);
 }
 
-* {
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
 body {
-  font-family: "Poppins", sans-serif;
+  font-family: var(--font-sans);
   color: var(--color-text-dark);
   background-color: var(--color-white);
   line-height: 1.6;
+  font-size: 15px;
 }
 
 a {
@@ -52,36 +84,165 @@ img {
   display: block;
 }
 
-/* Reusable utility classes */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Container & Section Rhythm */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
 .section {
   padding: var(--section-padding);
 }
 
-.section-title {
-  font-size: 2.2rem;
+.section-gray {
+  background-color: var(--color-bg-light);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.section-header-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 36px;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
   font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-primary);
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-size: 1.875rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--color-ink);
+  margin-bottom: 10px;
+}
+
+.section-title-center {
   text-align: center;
-  margin-bottom: 12px;
 }
 
 .section-subtitle {
-  text-align: center;
   color: var(--color-text-light);
-  max-width: 600px;
-  margin: 0 auto 48px auto;
+  font-size: 0.975rem;
+  max-width: 580px;
+  line-height: 1.6;
 }
 
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
+.section-subtitle-center {
+  text-align: center;
+  margin: 0 auto 40px auto;
+}
+
+/* Shared Form Controls */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-weight: 600;
+  font-size: 0.84rem;
+  color: var(--color-text-dark);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--button-radius);
+  font-size: 0.94rem;
+  color: var(--color-text-dark);
+  background-color: var(--color-white);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #94a3b8;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: var(--focus-ring);
+}
+
+.error-text {
+  color: var(--color-danger);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.alert-banner {
+  padding: 12px 14px;
+  border-radius: var(--button-radius);
+  font-size: 0.88rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+}
+
+.alert-error {
+  background-color: var(--color-danger-bg);
+  color: var(--color-danger);
+  border-color: #fecaca;
+}
+
+.alert-success {
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+  border-color: #a7f3d0;
+}
+
+.alert-info {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  border-color: var(--color-primary-border);
 }
 
 @media (max-width: 768px) {
   :root {
-    --section-padding: 50px 6%;
+    --section-padding: 52px 0;
+  }
+
+  .container {
+    padding: 0 18px;
+  }
+
+  .section-header-row {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 28px;
   }
 
   .section-title {
-    font-size: 1.6rem;
+    font-size: 1.5rem;
   }
 }

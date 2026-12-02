@@ -1,35 +1,41 @@
+/* Clean Fintech Hero Section */
+
 .hero-section {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 70px 8%;
-  background: linear-gradient(180deg, #fff 0%, #fff7f7 100%);
-  gap: 40px;
-  flex-wrap: wrap;
+  background-color: var(--color-bg-light);
+  background-image: radial-gradient(var(--color-border) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border-bottom: 1px solid var(--color-border);
+  padding: 64px 0 72px 0;
 }
 
-.hero-content {
-  max-width: 560px;
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 48px;
 }
 
 .hero-badge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   background-color: var(--color-primary-light);
-  color: var(--color-primary);
-  padding: 6px 14px;
-  border-radius: 20px;
-  font-size: 0.8rem;
+  color: var(--color-primary-dark);
+  border: 1px solid var(--color-primary-border);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
   font-weight: 600;
   margin-bottom: 20px;
 }
 
 .hero-title {
-  font-size: 2.6rem;
-  font-weight: 700;
-  line-height: 1.25;
-  margin-bottom: 20px;
+  font-size: 2.9rem;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  color: var(--color-ink);
+  margin-bottom: 18px;
 }
 
 .hero-title span {
@@ -37,87 +43,209 @@
 }
 
 .hero-subtitle {
-  color: var(--color-text-light);
+  color: var(--color-text-body);
   font-size: 1.05rem;
-  margin-bottom: 32px;
+  line-height: 1.65;
+  max-width: 540px;
+  margin-bottom: 28px;
 }
 
 .hero-actions {
   display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.hero-btn-lg {
+  padding: 13px 22px;
+  font-size: 0.94rem;
+}
+
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
-  margin-bottom: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-border);
 }
 
-.btn-outline-link {
-  padding: 12px 26px;
-  border-radius: var(--button-radius);
-  border: 2px solid var(--color-text-dark);
+.hero-metric strong {
+  display: block;
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: var(--color-ink);
+  letter-spacing: -0.02em;
+}
+
+.hero-metric span {
+  font-size: 0.78rem;
+  color: var(--color-text-light);
+}
+
+/* Right Column: Interactive Loan Snapshot Card */
+.hero-offer-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 26px;
+  box-shadow: var(--shadow-elevated);
+}
+
+.offer-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.offer-card-label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-light);
+  margin-bottom: 2px;
+}
+
+.offer-card-header h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.offer-rate-pill {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  border: 1px solid var(--color-primary-border);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+.offer-selector-group {
+  margin-bottom: 16px;
+}
+
+.offer-selector-label {
+  display: block;
+  font-size: 0.78rem;
   font-weight: 600;
-  transition: all 0.2s ease;
+  color: var(--color-text-light);
+  margin-bottom: 8px;
 }
 
-.btn-outline-link:hover {
-  background-color: var(--color-text-dark);
+.offer-pill-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.offer-pill {
+  padding: 9px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg-light);
+  color: var(--color-text-body);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-variant-numeric: tabular-nums;
+}
+
+.offer-pill:hover {
+  border-color: var(--color-border-strong);
+}
+
+.offer-pill-active {
+  background-color: var(--color-ink);
+  border-color: var(--color-ink);
   color: var(--color-white);
 }
 
-.hero-stats {
+.offer-emi-highlight {
   display: flex;
-  gap: 40px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background-color: var(--color-bg-light);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 16px;
+  margin: 18px 0;
 }
 
-.hero-stats h3 {
-  font-size: 1.5rem;
-  color: var(--color-primary);
-}
-
-.hero-stats p {
-  color: var(--color-text-light);
-  font-size: 0.85rem;
-}
-
-.hero-image {
-  position: relative;
-  width: 380px;
-  height: 340px;
-  background: linear-gradient(135deg, var(--color-primary) 0%, #ff7b7b 100%);
-  border-radius: 24px;
-  flex-shrink: 0;
-}
-
-.hero-card-1, .hero-card-2 {
-  position: absolute;
-  background-color: var(--color-white);
-  padding: 16px 20px;
-  border-radius: 14px;
-  box-shadow: var(--shadow-soft);
-}
-
-.hero-card-1 {
-  top: 40px;
-  left: -30px;
-}
-
-.hero-card-2 {
-  bottom: 40px;
-  right: -20px;
-}
-
-.hero-card-1 p, .hero-card-2 p {
-  font-size: 0.75rem;
+.offer-emi-highlight span {
+  font-size: 0.78rem;
   color: var(--color-text-light);
 }
 
-.hero-card-1 h4, .hero-card-2 h4 {
+.offer-emi-highlight h2 {
+  font-size: 1.65rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  margin-top: 2px;
+}
+
+.offer-zero-fee {
+  font-size: 0.74rem !important;
+  font-weight: 600;
+  color: var(--color-success) !important;
+  background-color: var(--color-success-bg);
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.offer-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.offer-breakdown-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.86rem;
+  color: var(--color-text-light);
+}
+
+.offer-breakdown-row strong {
   color: var(--color-text-dark);
-  font-size: 1.2rem;
+  font-weight: 600;
 }
 
-@media (max-width: 900px) {
-  .hero-section {
-    flex-direction: column;
+.offer-card-cta {
+  width: 100%;
+  padding: 12px 16px;
+}
+
+@media (max-width: 960px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
   }
-  .hero-image {
-    width: 100%;
+
+  .hero-title {
+    font-size: 2.25rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-section {
+    padding: 44px 0 52px 0;
+  }
+
+  .hero-metrics {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
   }
 }

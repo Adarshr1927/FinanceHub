@@ -1,8 +1,8 @@
 .timeline {
   display: flex;
   justify-content: space-between;
-  max-width: 700px;
-  margin: 40px auto;
+  max-width: 720px;
+  margin: 28px auto 8px auto;
 }
 
 .timeline-step {
@@ -22,9 +22,10 @@
 }
 
 .timeline-icon {
-  font-size: 32px !important;
+  font-size: 28px !important;
   z-index: 2;
   background-color: var(--color-white);
+  border-radius: 50%;
 }
 
 .icon-completed {
@@ -32,16 +33,16 @@
 }
 
 .icon-pending {
-  color: var(--color-border);
+  color: var(--color-border-strong);
 }
 
 .icon-rejected {
-  color: #d93025;
+  color: var(--color-danger);
 }
 
 .timeline-line {
   position: absolute;
-  height: 3px;
+  height: 2px;
   background-color: var(--color-border);
   width: 100%;
   left: 50%;
@@ -63,15 +64,19 @@
 
 .timeline-label-active {
   margin-top: 10px;
-  font-size: 0.8rem;
-  color: var(--color-primary);
-  font-weight: 600;
+  font-size: 0.82rem;
+  color: var(--color-ink);
+  font-weight: 700;
   text-align: center;
 }
 
 @media (max-width: 600px) {
   .timeline {
     flex-wrap: wrap;
-    gap: 20px;
+    gap: 18px;
+  }
+
+  .timeline-line {
+    display: none;
   }
 }

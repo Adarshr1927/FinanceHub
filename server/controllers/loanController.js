@@ -53,6 +53,7 @@ const createLoanApplication = async (req, res, next) => {
     });
 
     const newApplication = await LoanApplication.create({
+      user: req.user ? req.user._id : null,
       applicationNumber,
       fullName,
       email,
@@ -73,6 +74,24 @@ const createLoanApplication = async (req, res, next) => {
       success: true,
       message: "Loan application submitted successfully",
       data: newApplication,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+// @desc   Get loan applications for the currently authenticated user
+// @route  GET /api/loans/my
+const getMyLoanApplications = async (req, res, next) => {
+  try {
+    const applications = await LoanApplication.find({
+      $or: [{ user: req.user._id }, { email: req.user.email }],
+    }).sort({ createdAt: -1 });
+
+    res.status(200).json({
+      success: true,
+      count: applications.length,
+      data: applications,
     });
   } catch (error) {
     next(error);
@@ -153,6 +172,7 @@ const deleteLoanApplication = async (req, res, next) => {
 
 module.exports = {
   createLoanApplication,
+  getMyLoanApplications,
   getAllLoanApplications,
   trackLoanApplication,
   updateLoanApplication,

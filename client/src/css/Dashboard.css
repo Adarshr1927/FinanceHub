@@ -1,0 +1,214 @@
+/* Authenticated Borrower Dashboard */
+
+.dashboard-header {
+  background-color: var(--color-bg-light);
+  border-bottom: 1px solid var(--color-border);
+  padding: 36px 0;
+}
+
+.dashboard-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.dashboard-kicker {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-primary);
+  margin-bottom: 6px;
+}
+
+.dashboard-header h1 {
+  font-size: 1.85rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--color-ink);
+  margin-bottom: 4px;
+}
+
+.dashboard-header p {
+  font-size: 0.92rem;
+  color: var(--color-text-light);
+}
+
+.dashboard-header-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.dashboard-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.dashboard-stat-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.dashboard-stat-card span {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-text-light);
+  margin-bottom: 6px;
+}
+
+.dashboard-stat-card strong {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+.dashboard-panel {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.dashboard-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-bg-light);
+}
+
+.dashboard-panel-header h2 {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.dashboard-panel-header span {
+  font-size: 0.82rem;
+  color: var(--color-text-light);
+}
+
+.dashboard-table-wrap {
+  overflow-x: auto;
+}
+
+.dashboard-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.dashboard-table th {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-light);
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-white);
+}
+
+.dashboard-table td {
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.9rem;
+  color: var(--color-text-body);
+  vertical-align: middle;
+}
+
+.dashboard-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.dashboard-table tbody tr:hover {
+  background-color: var(--color-bg-light);
+}
+
+.app-number-mono {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.status-approved,
+.status-disbursed {
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.status-under-verification,
+.status-submitted {
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+
+.status-rejected {
+  background-color: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+
+.dashboard-track-link {
+  color: var(--color-primary);
+  font-weight: 600;
+  font-size: 0.84rem;
+}
+
+.dashboard-track-link:hover {
+  text-decoration: underline;
+}
+
+.dashboard-empty {
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.dashboard-empty h3 {
+  font-size: 1.1rem;
+  color: var(--color-ink);
+  margin-bottom: 8px;
+}
+
+.dashboard-empty p {
+  color: var(--color-text-light);
+  font-size: 0.92rem;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 900px) {
+  .dashboard-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .dashboard-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-table th,
+  .dashboard-table td {
+    padding: 12px 16px;
+  }
+}

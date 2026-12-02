@@ -1,10 +1,5 @@
-// Loan Eligibility Calculator Page
-// A fast pre-check BEFORE the full application form: "how much could I
-// even borrow?" Just two inputs (income + existing obligations), sent to
-// the server, which reuses the same EMI formula and 50% income rule that
-// the decision engine enforces on real applications.
-
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import api from "../services/api.js";
 import "../css/EligibilityCalculator.css";
 import "../css/PageHeader.css";
@@ -22,7 +17,7 @@ const EligibilityCalculator = () => {
     setResult(null);
 
     if (!monthlyIncome || Number(monthlyIncome) <= 0) {
-      setError("Please enter a valid monthly income");
+      setError("Please enter a valid monthly income.");
       return;
     }
 
@@ -43,57 +38,81 @@ const EligibilityCalculator = () => {
   return (
     <main>
       <section className="page-header">
-        <h1>Loan Eligibility Calculator</h1>
-        <p>Find out how much you could borrow before you start a full application.</p>
+        <div className="page-header-inner">
+          <span className="page-header-kicker">Pre-Qualification</span>
+          <h1>Loan Eligibility Calculator</h1>
+          <p>
+            See how much you could borrow based on your monthly income and existing obligations.
+          </p>
+        </div>
       </section>
 
       <section className="section">
-        <div className="eligibility-calculator">
-          <form onSubmit={handleCheck} className="eligibility-form">
-            <div className="form-group">
-              <label>Monthly Income (₹)</label>
-              <input
-                type="number"
-                value={monthlyIncome}
-                onChange={(e) => setMonthlyIncome(e.target.value)}
-                placeholder="e.g. 45000"
-              />
-            </div>
-
-            <div className="form-group">
-              <label>Existing Monthly Obligations (₹)</label>
-              <input
-                type="number"
-                value={existingObligations}
-                onChange={(e) => setExistingObligations(e.target.value)}
-                placeholder="e.g. existing EMIs, rent - optional"
-              />
-            </div>
-
-            {error && <span className="error-text">{error}</span>}
-
-            <button type="submit" className="btn-primary" disabled={loading}>
-              {loading ? "Checking..." : "Check Eligibility"}
-            </button>
-          </form>
-
-          {result && (
-            <div className="eligibility-results">
-              <div className="eligibility-result-box eligibility-result-highlight">
-                <p>Suggested Max Loan Amount</p>
-                <h3>₹ {result.maxLoanAmount.toLocaleString("en-IN")}</h3>
+        <div className="container">
+          <div className="eligibility-calculator">
+            <form onSubmit={handleCheck} className="eligibility-form">
+              <div className="form-group">
+                <label>Net Monthly Income (₹)</label>
+                <input
+                  type="number"
+                  value={monthlyIncome}
+                  onChange={(e) => setMonthlyIncome(e.target.value)}
+                  placeholder="e.g. 45000"
+                />
               </div>
-              <div className="eligibility-result-box">
-                <p>Estimated Monthly EMI</p>
-                <h3>₹ {result.estimatedEmi.toLocaleString("en-IN")}</h3>
+
+              <div className="form-group">
+                <label>Existing Monthly Obligations (₹)</label>
+                <input
+                  type="number"
+                  value={existingObligations}
+                  onChange={(e) => setExistingObligations(e.target.value)}
+                  placeholder="Existing EMIs or fixed rent (optional)"
+                />
               </div>
-              <p className="eligibility-note">
-                Based on an assumed {result.assumedInterestRate}% annual interest rate over{" "}
-                {result.assumedTenureMonths} months, keeping your EMI within 50% of disposable income.
-                Your actual offer may vary once you submit a full application.
-              </p>
+
+              {error && <div className="alert-banner alert-error">{error}</div>}
+
+              <button type="submit" className="btn-primary" disabled={loading}>
+                {loading ? "Calculating..." : "Check Eligibility"}
+              </button>
+            </form>
+
+            <div className="eligibility-output-panel">
+              {result ? (
+                <>
+                  <div className="eligibility-result-box eligibility-result-highlight">
+                    <p>Suggested Max Loan Amount</p>
+                    <h3 className="tabular-nums">
+                      ₹ {result.maxLoanAmount.toLocaleString("en-IN")}
+                    </h3>
+                  </div>
+                  <div className="eligibility-result-box">
+                    <p>Estimated Monthly EMI</p>
+                    <h3 className="tabular-nums">
+                      ₹ {result.estimatedEmi.toLocaleString("en-IN")}
+                    </h3>
+                  </div>
+                  <p className="eligibility-note">
+                    Assumes {result.assumedInterestRate}% p.a. over {result.assumedTenureMonths}{" "}
+                    months, keeping total EMIs within 50% of disposable income.
+                  </p>
+                  <Link to="/apply-loan" className="btn-accent" style={{ width: "100%" }}>
+                    Apply for This Loan
+                  </Link>
+                </>
+              ) : (
+                <div className="eligibility-placeholder">
+                  <span>Instant Estimate</span>
+                  <h3>Enter your income to preview your borrowing limit</h3>
+                  <p>
+                    Uses the exact 50% debt-to-income threshold enforced by our automated decision
+                    engine.
+                  </p>
+                </div>
+              )}
             </div>
-          )}
+          </div>
         </div>
       </section>
     </main>

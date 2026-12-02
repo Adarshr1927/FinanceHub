@@ -1,7 +1,8 @@
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: rgba(11, 18, 32, 0.56);
+  backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -11,24 +12,39 @@
 
 .modal-box {
   background-color: var(--color-white);
-  border-radius: var(--card-radius);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
   width: 100%;
-  max-width: 480px;
-  box-shadow: var(--shadow-soft);
-  animation: fadeInScale 0.2s ease;
+  max-width: 500px;
+  box-shadow: var(--shadow-elevated);
+  animation: fadeInScale 0.18s ease;
+  overflow: hidden;
 }
 
 @keyframes fadeInScale {
-  from { opacity: 0; transform: scale(0.95); }
-  to { opacity: 1; transform: scale(1); }
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
 }
 
 .modal-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px 24px;
+  padding: 18px 24px;
   border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-bg-light);
+}
+
+.modal-header h3 {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--color-ink);
 }
 
 .modal-close-btn {
@@ -36,8 +52,18 @@
   border: none;
   cursor: pointer;
   color: var(--color-text-light);
+  display: flex;
+  padding: 4px;
+  border-radius: 6px;
+}
+
+.modal-close-btn:hover {
+  background-color: var(--color-bg-subtle);
+  color: var(--color-ink);
 }
 
 .modal-body {
   padding: 24px;
+  color: var(--color-text-body);
+  font-size: 0.94rem;
 }

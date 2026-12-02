@@ -1,14 +1,8 @@
-// Contact Page
-// Contact form, company details, map placeholder and FAQs
-
 import { useState, useEffect } from "react";
-import LocationOnIcon from "@mui/icons-material/LocationOn";
-import PhoneIcon from "@mui/icons-material/Phone";
-import EmailIcon from "@mui/icons-material/Email";
-import FacebookIcon from "@mui/icons-material/Facebook";
-import InstagramIcon from "@mui/icons-material/Instagram";
-import TwitterIcon from "@mui/icons-material/Twitter";
-import LinkedInIcon from "@mui/icons-material/LinkedIn";
+import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
+import PhoneOutlinedIcon from "@mui/icons-material/PhoneOutlined";
+import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";
+import AccessTimeOutlinedIcon from "@mui/icons-material/AccessTimeOutlined";
 
 import FaqAccordion from "../components/FaqAccordion.jsx";
 import Modal from "../components/Modal.jsx";
@@ -19,6 +13,7 @@ import "../css/PageHeader.css";
 const Contact = () => {
   const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
   const [errors, setErrors] = useState({});
+  const [submitError, setSubmitError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [faqs, setFaqs] = useState([]);
@@ -27,7 +22,7 @@ const Contact = () => {
     const fetchFaqs = async () => {
       try {
         const response = await api.get("/faqs?category=contact");
-        setFaqs(response.data.data);
+        setFaqs(response.data.data || []);
       } catch (error) {
         console.log("Error fetching contact FAQs:", error.message);
       }
@@ -53,6 +48,7 @@ const Contact = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setSubmitError("");
     if (!validateForm()) return;
 
     setSubmitting(true);
@@ -61,7 +57,9 @@ const Contact = () => {
       setShowSuccessModal(true);
       setFormData({ name: "", email: "", subject: "", message: "" });
     } catch (error) {
-      alert(error.response?.data?.message || "Something went wrong. Please try again.");
+      setSubmitError(
+        error.response?.data?.message || "Something went wrong. Please try again."
+      );
     } finally {
       setSubmitting(false);
     }
@@ -70,15 +68,18 @@ const Contact = () => {
   return (
     <main>
       <section className="page-header">
-        <h1>Contact Us</h1>
-        <p>We'd love to hear from you. Reach out with any questions or feedback.</p>
+        <div className="page-header-inner">
+          <span className="page-header-kicker">Support</span>
+          <h1>Contact FinanceHub</h1>
+          <p>Questions about an application, EMI schedule, or partnership? Reach out below.</p>
+        </div>
       </section>
 
       <section className="section">
         <div className="container contact-grid">
-          {/* Contact Form */}
           <form className="contact-form" onSubmit={handleSubmit}>
-            <h3>Send Us a Message</h3>
+            <h3>Send us a message</h3>
+            {submitError && <div className="alert-banner alert-error">{submitError}</div>}
 
             <div className="form-group">
               <label>Name</label>
@@ -100,7 +101,7 @@ const Contact = () => {
 
             <div className="form-group">
               <label>Message</label>
-              <textarea name="message" rows="5" value={formData.message} onChange={handleChange} />
+              <textarea name="message" rows="4" value={formData.message} onChange={handleChange} />
               {errors.message && <span className="error-text">{errors.message}</span>}
             </div>
 
@@ -109,62 +110,79 @@ const Contact = () => {
             </button>
           </form>
 
-          {/* Contact Details */}
-          <div className="contact-details">
-            <div className="contact-detail-item">
-              <LocationOnIcon className="contact-icon" />
-              <div>
-                <h4>Our Address</h4>
-                <p>123, Business Park, Gorakhpur, Uttar Pradesh, India</p>
-              </div>
-            </div>
-            <div className="contact-detail-item">
-              <PhoneIcon className="contact-icon" />
-              <div>
-                <h4>Phone Number</h4>
-                <p>+91 9792237777</p>
-              </div>
-            </div>
-            <div className="contact-detail-item">
-              <EmailIcon className="contact-icon" />
-              <div>
-                <h4>Email Address</h4>
-                <p>support@financehub.com</p>
-              </div>
-            </div>
+          <div className="contact-details-card">
+            <h3>Direct channels</h3>
+            <p className="contact-details-intro">
+              Our borrower support desk responds to inquiries within 1 business day.
+            </p>
 
-            {/* Google Map Placeholder */}
-            <div className="map-placeholder">
-              <p>Google Map will be displayed here</p>
-            </div>
+            <div className="contact-details">
+              <div className="contact-detail-item">
+                <div className="contact-icon-box">
+                  <LocationOnOutlinedIcon fontSize="small" />
+                </div>
+                <div>
+                  <h4>Office Address</h4>
+                  <p>123, Business Park, Gorakhpur, Uttar Pradesh, India</p>
+                </div>
+              </div>
 
-            <div className="contact-socials">
-              <a href="#" aria-label="Facebook"><FacebookIcon /></a>
-              <a href="#" aria-label="Instagram"><InstagramIcon /></a>
-              <a href="#" aria-label="Twitter"><TwitterIcon /></a>
-              <a href="#" aria-label="LinkedIn"><LinkedInIcon /></a>
+              <div className="contact-detail-item">
+                <div className="contact-icon-box">
+                  <PhoneOutlinedIcon fontSize="small" />
+                </div>
+                <div>
+                  <h4>Phone</h4>
+                  <p className="tabular-nums">+91 97922 37777</p>
+                </div>
+              </div>
+
+              <div className="contact-detail-item">
+                <div className="contact-icon-box">
+                  <EmailOutlinedIcon fontSize="small" />
+                </div>
+                <div>
+                  <h4>Email</h4>
+                  <p>support@financehub.com</p>
+                </div>
+              </div>
+
+              <div className="contact-detail-item">
+                <div className="contact-icon-box">
+                  <AccessTimeOutlinedIcon fontSize="small" />
+                </div>
+                <div>
+                  <h4>Support Hours</h4>
+                  <p>Monday – Saturday, 9:00 AM to 7:00 PM IST</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* FAQ Section */}
       <section className="section section-gray">
-        <h2 className="section-title">Frequently Asked Questions</h2>
-        {faqs.length > 0 ? (
-          <FaqAccordion faqs={faqs} />
-        ) : (
-          <p className="section-subtitle">FAQs for this section will appear here.</p>
-        )}
+        <div className="container">
+          <div style={{ textAlign: "center", marginBottom: 32 }}>
+            <span className="section-eyebrow">Help Center</span>
+            <h2 className="section-title section-title-center">Frequently asked questions</h2>
+          </div>
+          {faqs.length > 0 ? (
+            <FaqAccordion faqs={faqs} />
+          ) : (
+            <p className="section-subtitle section-subtitle-center">
+              FAQs for this section will appear here.
+            </p>
+          )}
+        </div>
       </section>
 
-      {/* Success Modal */}
       <Modal
         isOpen={showSuccessModal}
         onClose={() => setShowSuccessModal(false)}
-        title="Message Sent!"
+        title="Message Received"
       >
-        <p>Thank you for reaching out. Our team will get back to you within 24 hours.</p>
+        <p>Thank you for reaching out. Our support team will respond within 24 hours.</p>
       </Modal>
     </main>
   );

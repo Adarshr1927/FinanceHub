@@ -1,23 +1,54 @@
-.personal-loan-hero {
-  background: linear-gradient(180deg, #fff 0%, #fff7f7 100%);
-  text-align: center;
+.pl-header-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  gap: 32px;
+  align-items: center;
 }
 
-.personal-loan-hero h1 {
-  font-size: 2.4rem;
-  margin-bottom: 16px;
+.pl-header-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 22px;
 }
 
-.personal-loan-hero p {
-  max-width: 700px;
-  margin: 0 auto 28px auto;
+.pl-key-highlights {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pl-key-highlights > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.pl-key-highlights > div:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.pl-key-highlights span {
+  font-size: 0.84rem;
   color: var(--color-text-light);
+}
+
+.pl-key-highlights strong {
+  font-size: 0.96rem;
+  color: var(--color-ink);
 }
 
 .list-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 14px;
 }
 
 .list-item {
@@ -26,8 +57,13 @@
   gap: 12px;
   background-color: var(--color-white);
   border: 1px solid var(--color-border);
-  border-radius: 12px;
-  padding: 18px;
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+
+.list-item p {
+  font-size: 0.92rem;
+  color: var(--color-text-body);
 }
 
 .list-icon {
@@ -36,40 +72,68 @@
   margin-top: 2px;
 }
 
-.rate-table {
-  width: 100%;
-  border-collapse: collapse;
-  max-width: 800px;
-  margin: 0 auto;
+.rate-table-wrap {
   border: 1px solid var(--color-border);
   border-radius: 12px;
   overflow: hidden;
+  background-color: var(--color-white);
 }
 
-.rate-table th, .rate-table td {
-  padding: 16px 20px;
+.rate-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.rate-table th,
+.rate-table td {
+  padding: 15px 22px;
   text-align: left;
   border-bottom: 1px solid var(--color-border);
+  font-size: 0.93rem;
+}
+
+.rate-table tbody tr:last-child td {
+  border-bottom: none;
 }
 
 .rate-table th {
-  background-color: var(--color-primary-light);
-  color: var(--color-primary);
+  background-color: var(--color-bg-light);
+  color: var(--color-text-light);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
 }
 
 .apply-cta-section {
-  text-align: center;
-  background-color: var(--color-primary-light);
-  border-radius: 24px;
-  max-width: 1200px;
-  margin: 0 auto 60px auto;
+  background-color: var(--color-ink);
+  color: var(--color-white);
+  border-radius: 16px;
+  padding: 36px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
 }
 
 .apply-cta-section h2 {
-  margin-bottom: 10px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 4px;
 }
 
 .apply-cta-section p {
-  color: var(--color-text-light);
-  margin-bottom: 24px;
+  color: #94a3b8;
+  font-size: 0.94rem;
+}
+
+@media (max-width: 850px) {
+  .pl-header-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .apply-cta-section {
+    padding: 28px 22px;
+  }
 }

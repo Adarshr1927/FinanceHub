@@ -1,57 +1,70 @@
 // Auth Controller
-// Handles user registration and login logic
-// NOTE: As per project requirements, we are NOT using JWT.
-// So after login, the frontend simply stores basic (non-sensitive) user info
-// in local component state to keep things beginner friendly.
+// Handles user registration, login, and current-user profile retrieval with JWT
 
 const bcrypt = require("bcrypt");
+const jwt = require("jsonwebtoken");
 const User = require("../models/User");
+const { getJwtSecret } = require("../middleware/authMiddleware");
 
-// @desc   Register a new user
+const generateToken = (userId) =>
+  jwt.sign({ id: userId }, getJwtSecret(), {
+    expiresIn: process.env.JWT_EXPIRES_IN || "7d",
+  });
+
+const formatUser = (user) => ({
+  id: user._id,
+  fullName: user.fullName,
+  email: user.email,
+  phone: user.phone,
+});
+
+// @desc   Register a new user and issue JWT
 // @route  POST /api/auth/register
 const registerUser = async (req, res, next) => {
   try {
     const { fullName, email, phone, password } = req.body;
 
-    // Basic validation
     if (!fullName || !email || !phone || !password) {
       res.status(400);
       throw new Error("Please fill in all fields");
     }
 
-    // Check if a user already exists with this email
-    const existingUser = await User.findOne({ email });
+    if (String(password).length < 6) {
+      res.status(400);
+      throw new Error("Password must be at least 6 characters long");
+    }
+
+    const normalizedEmail = String(email).trim().toLowerCase();
+    const existingUser = await User.findOne({ email: normalizedEmail });
     if (existingUser) {
       res.status(400);
       throw new Error("An account with this email already exists");
     }
 
-    // Hash the password before saving it (never store plain text passwords)
     const salt = await bcrypt.genSalt(10);
     const hashedPassword = await bcrypt.hash(password, salt);
 
     const newUser = await User.create({
-      fullName,
-      email,
-      phone,
+      fullName: String(fullName).trim(),
+      email: normalizedEmail,
+      phone: String(phone).trim(),
       password: hashedPassword,
     });
+
+    const token = generateToken(newUser._id);
 
     res.status(201).json({
       success: true,
       message: "Account created successfully",
-      user: {
-        id: newUser._id,
-        fullName: newUser.fullName,
-        email: newUser.email,
-      },
+      token,
+      user: formatUser(newUser),
     });
   } catch (error) {
     next(error);
   }
 };
 
-// @desc   Login an existing user
+// @desc   Login an existing user and issue JWT
 // @route  POST /api/auth/login
 const loginUser = async (req, res, next) => {
   try {
@@ -62,31 +75,39 @@ const loginUser = async (req, res, next) => {
       throw new Error("Please provide email and password");
     }
 
-    const user = await User.findOne({ email });
+    const normalizedEmail = String(email).trim().toLowerCase();
+    const user = await User.findOne({ email: normalizedEmail });
     if (!user) {
       res.status(401);
       throw new Error("Invalid email or password");
     }
 
-    // Compare the entered password with the hashed password in the database
     const isPasswordCorrect = await bcrypt.compare(password, user.password);
     if (!isPasswordCorrect) {
       res.status(401);
       throw new Error("Invalid email or password");
     }
 
+    const token = generateToken(user._id);
+
     res.status(200).json({
       success: true,
       message: "Login successful",
-      user: {
-        id: user._id,
-        fullName: user.fullName,
-        email: user.email,
-      },
+      token,
+      user: formatUser(user),
     });
   } catch (error) {
     next(error);
   }
 };
 
-module.exports = { registerUser, loginUser };
+// @desc   Get currently authenticated user from JWT
+// @route  GET /api/auth/me
+const getMe = async (req, res) => {
+  res.status(200).json({
+    success: true,
+    user: formatUser(req.user),
+  });
+};
+
+module.exports = { registerUser, loginUser, getMe };

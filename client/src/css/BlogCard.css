@@ -3,57 +3,99 @@
   border: 1px solid var(--color-border);
   border-radius: var(--card-radius);
   overflow: hidden;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
 
 .blog-card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-2px);
   box-shadow: var(--shadow-soft);
+  border-color: var(--color-border-strong);
 }
 
 .blog-card-image {
-  height: 170px;
-  background-color: var(--color-primary-light);
+  height: 165px;
+  background-color: var(--color-bg-subtle);
   background-size: cover;
   background-position: center;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-primary);
-  font-weight: 600;
+}
+
+.blog-card-accent-bar {
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-primary) 0%, #14b8a6 100%);
 }
 
 .blog-card-body {
-  padding: 22px;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.blog-card-meta-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
 }
 
 .blog-card-category {
-  color: var(--color-primary);
-  font-size: 0.78rem;
+  background-color: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  border: 1px solid var(--color-primary-border);
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.blog-card-date {
+  font-size: 0.78rem;
+  color: var(--color-text-light);
 }
 
 .blog-card-body h4 {
-  margin: 10px 0;
-  font-size: 1.1rem;
+  font-size: 1.06rem;
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--color-ink);
+  margin-bottom: 10px;
 }
 
 .blog-card-body p {
   color: var(--color-text-light);
-  font-size: 0.9rem;
-  margin-bottom: 16px;
+  font-size: 0.89rem;
+  line-height: 1.58;
+  margin-bottom: 18px;
+  flex: 1;
 }
 
 .blog-card-footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-border);
   font-size: 0.82rem;
+}
+
+.blog-card-author {
   color: var(--color-text-light);
+  font-weight: 500;
 }
 
 .blog-read-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   color: var(--color-primary);
   font-weight: 600;
+}
+
+.blog-read-more:hover {
+  color: var(--color-primary-dark);
 }

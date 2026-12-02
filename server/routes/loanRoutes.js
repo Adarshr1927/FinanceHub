@@ -4,18 +4,26 @@ const express = require("express");
 const router = express.Router();
 const {
   createLoanApplication,
+  getMyLoanApplications,
   getAllLoanApplications,
   trackLoanApplication,
   updateLoanApplication,
   deleteLoanApplication,
 } = require("../controllers/loanController");
+const { protect, optionalAuth } = require("../middleware/authMiddleware");
 
-// Order matters here - the more specific "/track/:applicationNumber" route
-// must come before the generic "/:id" route below
+// Specific routes must come before the generic "/:id" route below
+router.get("/my", protect, getMyLoanApplications);
 router.get("/track/:applicationNumber", trackLoanApplication);
 
-router.route("/").post(createLoanApplication).get(getAllLoanApplications);
+router
+  .route("/")
+  .post(optionalAuth, createLoanApplication)
+  .get(protect, getAllLoanApplications);
 
-router.route("/:id").put(updateLoanApplication).delete(deleteLoanApplication);
+router
+  .route("/:id")
+  .put(protect, updateLoanApplication)
+  .delete(protect, deleteLoanApplication);
 
 module.exports = router;

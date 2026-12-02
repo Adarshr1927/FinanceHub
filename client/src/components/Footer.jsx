@@ -1,5 +1,4 @@
 // Footer Component
-// Shown at the bottom of every page
 
 import { Link } from "react-router-dom";
 import FacebookIcon from "@mui/icons-material/Facebook";
@@ -13,60 +12,80 @@ const Footer = () => {
 
   return (
     <footer className="footer">
-      <div className="footer-container">
-        {/* Column 1: About */}
-        <div className="footer-column">
-          <h3 className="footer-logo">
-            Finance<span>Hub</span>
-          </h3>
+      <div className="container footer-container">
+        <div className="footer-brand">
+          <Link to="/" className="footer-logo">
+            <span className="footer-logo-mark" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M4 19V9l8-5 8 5v10M9 19v-6h6v6"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </span>
+            <span>
+              Finance<span>Hub</span>
+            </span>
+          </Link>
           <p>
-            FinanceHub helps you get quick, transparent and hassle-free personal loans
-            with the best interest rates in the market.
+            Transparent personal loans, real-time application tracking, and straightforward
+            repayment calculators built for borrowers across India.
           </p>
+          <div className="footer-socials">
+            <a href="#facebook" aria-label="Facebook" onClick={(e) => e.preventDefault()}>
+              <FacebookIcon fontSize="small" />
+            </a>
+            <a href="#instagram" aria-label="Instagram" onClick={(e) => e.preventDefault()}>
+              <InstagramIcon fontSize="small" />
+            </a>
+            <a href="#twitter" aria-label="Twitter" onClick={(e) => e.preventDefault()}>
+              <TwitterIcon fontSize="small" />
+            </a>
+            <a href="#linkedin" aria-label="LinkedIn" onClick={(e) => e.preventDefault()}>
+              <LinkedInIcon fontSize="small" />
+            </a>
+          </div>
         </div>
 
-        {/* Column 2: Quick Links */}
         <div className="footer-column">
-          <h4>Quick Links</h4>
-          <ul>
-            <li><Link to="/">Home</Link></li>
-            <li><Link to="/about">About Us</Link></li>
-            <li><Link to="/blog">Blog</Link></li>
-            <li><Link to="/contact">Contact</Link></li>
-          </ul>
-        </div>
-
-        {/* Column 3: Loan Services */}
-        <div className="footer-column">
-          <h4>Loan Services</h4>
+          <h4>Products & Tools</h4>
           <ul>
             <li><Link to="/personal-loan">Personal Loan</Link></li>
             <li><Link to="/emi-calculator">EMI Calculator</Link></li>
+            <li><Link to="/eligibility-calculator">Eligibility Calculator</Link></li>
             <li><Link to="/credit-score">Credit Score Check</Link></li>
-            <li><Link to="/loan-tracker">Track Application</Link></li>
           </ul>
         </div>
 
-        {/* Column 4: Contact Details + Newsletter */}
         <div className="footer-column">
-          <h4>Contact Us</h4>
+          <h4>Account & Support</h4>
           <ul>
-            <li>123, Business Park, Gorakhpur, UP</li>
-            <li>+91 98765 43210</li>
-            <li>support@financehub.com</li>
+            <li><Link to="/apply-loan">Apply Now</Link></li>
+            <li><Link to="/loan-tracker">Track Application</Link></li>
+            <li><Link to="/login">Borrower Sign In</Link></li>
+            <li><Link to="/register">Create Account</Link></li>
           </ul>
+        </div>
 
-          <div className="footer-socials">
-            <a href="#" aria-label="Facebook"><FacebookIcon /></a>
-            <a href="#" aria-label="Instagram"><InstagramIcon /></a>
-            <a href="#" aria-label="Twitter"><TwitterIcon /></a>
-            <a href="#" aria-label="LinkedIn"><LinkedInIcon /></a>
-          </div>
+        <div className="footer-column">
+          <h4>Company</h4>
+          <ul>
+            <li><Link to="/about">About FinanceHub</Link></li>
+            <li><Link to="/blog">Resources & Guides</Link></li>
+            <li><Link to="/contact">Contact Us</Link></li>
+            <li className="footer-muted">support@financehub.com</li>
+          </ul>
         </div>
       </div>
 
-      <div className="footer-bottom">
+      <div className="container footer-bottom">
         <p>© {currentYear} FinanceHub. All rights reserved.</p>
+        <p className="footer-disclaimer">
+          Rates and eligibility figures shown are indicative.
+        </p>
       </div>
     </footer>
   );

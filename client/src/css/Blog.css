@@ -1,28 +1,30 @@
 .blog-categories {
   display: flex;
   justify-content: center;
-  gap: 12px;
+  gap: 8px;
   flex-wrap: wrap;
-  margin-bottom: 40px;
+  margin-bottom: 36px;
 }
 
 .category-chip {
-  padding: 8px 18px;
-  border-radius: 20px;
+  padding: 7px 16px;
+  border-radius: 999px;
   border: 1px solid var(--color-border);
   background-color: var(--color-white);
+  color: var(--color-text-body);
   cursor: pointer;
-  font-size: 0.85rem;
-  font-weight: 500;
-  transition: all 0.2s ease;
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: all 0.15s ease;
 }
 
 .category-chip:hover {
-  border-color: var(--color-primary);
+  border-color: var(--color-border-strong);
+  color: var(--color-ink);
 }
 
 .category-chip-active {
-  background-color: var(--color-primary);
+  background-color: var(--color-ink);
   color: var(--color-white);
-  border-color: var(--color-primary);
+  border-color: var(--color-ink);
 }

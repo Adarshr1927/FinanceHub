@@ -1,75 +1,101 @@
 .eligibility-calculator {
   background-color: var(--color-white);
   border: 1px solid var(--color-border);
-  border-radius: var(--card-radius);
-  padding: 40px;
-  max-width: 600px;
+  border-radius: 14px;
+  padding: 32px;
+  max-width: 920px;
   margin: 0 auto;
   box-shadow: var(--shadow-soft);
-}
-
-.eligibility-form .form-group {
-  margin-bottom: 20px;
-}
-
-.eligibility-form label {
-  display: block;
-  margin-bottom: 8px;
-  font-weight: 500;
-}
-
-.eligibility-form input {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  font-size: 1rem;
-}
-
-.eligibility-results {
-  margin-top: 32px;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: stretch;
+}
+
+.eligibility-form {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+}
+
+.eligibility-output-panel {
+  background-color: var(--color-bg-light);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
 }
 
 .eligibility-result-box {
-  background-color: var(--color-bg-light);
-  border-radius: 12px;
-  padding: 20px;
-  text-align: center;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 16px 18px;
 }
 
 .eligibility-result-box p {
   color: var(--color-text-light);
-  font-size: 0.85rem;
-  margin-bottom: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
 }
 
 .eligibility-result-box h3 {
-  font-size: 1.3rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--color-ink);
 }
 
 .eligibility-result-highlight {
   background-color: var(--color-primary-light);
+  border-color: var(--color-primary-border);
 }
 
 .eligibility-result-highlight h3 {
-  color: var(--color-primary);
+  color: var(--color-primary-dark);
 }
 
 .eligibility-note {
-  grid-column: 1 / -1;
   color: var(--color-text-light);
-  font-size: 0.85rem;
-  margin-top: 8px;
+  font-size: 0.82rem;
+  line-height: 1.55;
 }
 
-@media (max-width: 600px) {
-  .eligibility-results {
-    grid-template-columns: 1fr;
-  }
+.eligibility-placeholder {
+  text-align: left;
+}
+
+.eligibility-placeholder span {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-primary);
+  margin-bottom: 8px;
+}
+
+.eligibility-placeholder h3 {
+  font-size: 1.15rem;
+  color: var(--color-ink);
+  margin-bottom: 8px;
+}
+
+.eligibility-placeholder p {
+  font-size: 0.88rem;
+  color: var(--color-text-light);
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
   .eligibility-calculator {
-    padding: 24px;
+    grid-template-columns: 1fr;
+    padding: 22px;
   }
 }

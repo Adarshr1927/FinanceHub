@@ -1,6 +1,5 @@
 // Home Page
-// Combines multiple sections: Hero, Loan Categories, Why Choose Us, Features,
-// How It Works, EMI Preview, Testimonials, Blogs, FAQs, Newsletter
+// Clean editorial fintech layout with live EMI preview, structured loan categories, and real data
 
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
@@ -16,73 +15,93 @@ import Loader from "../components/Loader.jsx";
 
 import api from "../services/api.js";
 
-// MUI Icons used for feature/loan cards
-import PersonIcon from "@mui/icons-material/Person";
-import HomeWorkIcon from "@mui/icons-material/HomeWork";
-import SchoolIcon from "@mui/icons-material/School";
-import DirectionsCarIcon from "@mui/icons-material/DirectionsCar";
-import BoltIcon from "@mui/icons-material/Bolt";
-import SecurityIcon from "@mui/icons-material/Security";
-import DescriptionIcon from "@mui/icons-material/Description";
-import SupportAgentIcon from "@mui/icons-material/SupportAgent";
+import PersonOutlineIcon from "@mui/icons-material/PersonOutline";
+import HomeWorkOutlinedIcon from "@mui/icons-material/HomeWorkOutlined";
+import SchoolOutlinedIcon from "@mui/icons-material/SchoolOutlined";
+import DirectionsCarOutlinedIcon from "@mui/icons-material/DirectionsCarOutlined";
+import BoltOutlinedIcon from "@mui/icons-material/BoltOutlined";
+import SecurityOutlinedIcon from "@mui/icons-material/SecurityOutlined";
+import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined";
+import SupportAgentOutlinedIcon from "@mui/icons-material/SupportAgentOutlined";
+import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 
 import "../css/Home.css";
 
 const loanCategories = [
   {
-    icon: <PersonIcon />,
+    icon: <PersonOutlineIcon />,
+    badge: "From 10.5% p.a.",
     title: "Personal Loan",
-    description: "Quick funds for weddings, travel, medical needs or any personal expense.",
+    description: "Unsecured funds for weddings, travel, medical needs, or debt consolidation.",
     link: "/personal-loan",
   },
   {
-    icon: <HomeWorkIcon />,
-    title: "Home Renovation Loan",
-    description: "Renovate or upgrade your home with easy, low-interest financing.",
+    icon: <HomeWorkOutlinedIcon />,
+    badge: "Up to ₹25L",
+    title: "Home Renovation",
+    description: "Upgrade or remodel your home with predictable monthly EMIs and zero collateral.",
     link: "/personal-loan",
   },
   {
-    icon: <SchoolIcon />,
+    icon: <SchoolOutlinedIcon />,
+    badge: "6–60 Months",
     title: "Education Loan",
-    description: "Fund your higher education dreams with flexible repayment options.",
+    description: "Finance tuition, certifications, and academic expenses with flexible tenures.",
     link: "/personal-loan",
   },
   {
-    icon: <DirectionsCarIcon />,
+    icon: <DirectionsCarOutlinedIcon />,
+    badge: "24h Disbursal",
     title: "Vehicle Loan",
-    description: "Drive home your dream vehicle with quick loan approvals.",
+    description: "Quick financing for two-wheelers or cars with transparent processing fees.",
     link: "/personal-loan",
   },
 ];
 
 const features = [
   {
-    icon: <BoltIcon />,
-    title: "Instant Approval",
-    description: "Get your loan approved within minutes using our smart digital process.",
+    icon: <BoltOutlinedIcon />,
+    title: "Instant Decision Engine",
+    description: "Automated eligibility checks give you a clear status and EMI estimate immediately.",
   },
   {
-    icon: <DescriptionIcon />,
-    title: "Minimal Documentation",
-    description: "Just a few basic documents needed - no lengthy paperwork required.",
+    icon: <DescriptionOutlinedIcon />,
+    title: "Minimal Paperwork",
+    description: "Digital KYC and income verification with zero physical branch visits required.",
   },
   {
-    icon: <SecurityIcon />,
-    title: "100% Secure",
-    description: "Your data is encrypted and completely safe with us at every step.",
+    icon: <SecurityOutlinedIcon />,
+    title: "Bank-Grade Security",
+    description: "Bcrypt-protected credentials and signed JWT sessions keep your records private.",
   },
   {
-    icon: <SupportAgentIcon />,
-    title: "24x7 Support",
-    description: "Our support team is always available to help answer your questions.",
+    icon: <SupportAgentOutlinedIcon />,
+    title: "Dedicated Support",
+    description: "Speak with a loan specialist anytime via phone, email, or your borrower portal.",
   },
 ];
 
 const howItWorks = [
-  { step: "1", title: "Fill the Application", description: "Complete our simple online loan application form." },
-  { step: "2", title: "Get Verified", description: "Our team verifies your documents digitally within hours." },
-  { step: "3", title: "Get Approved", description: "Receive instant approval based on your eligibility." },
-  { step: "4", title: "Receive Funds", description: "The loan amount is disbursed directly to your bank account." },
+  {
+    step: "01",
+    title: "Check Eligibility",
+    description: "Estimate your borrowing limit in seconds without affecting your credit score.",
+  },
+  {
+    step: "02",
+    title: "Submit Application",
+    description: "Complete the digital form with basic income and personal details.",
+  },
+  {
+    step: "03",
+    title: "Instant Review",
+    description: "Receive a transparent decision with full interest and EMI breakdown.",
+  },
+  {
+    step: "04",
+    title: "Direct Disbursal",
+    description: "Track verification milestones live and receive funds in your bank account.",
+  },
 ];
 
 const Home = () => {
@@ -90,8 +109,9 @@ const Home = () => {
   const [blogs, setBlogs] = useState([]);
   const [faqs, setFaqs] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [newsletterEmail, setNewsletterEmail] = useState("");
+  const [subscribed, setSubscribed] = useState(false);
 
-  // Fetch homepage data (testimonials, blogs, faqs) when the component mounts
   useEffect(() => {
     const fetchHomeData = async () => {
       try {
@@ -101,9 +121,9 @@ const Home = () => {
           api.get("/faqs?category=general"),
         ]);
 
-        setTestimonials(testimonialRes.data.data.slice(0, 3));
-        setBlogs(blogRes.data.data.slice(0, 3));
-        setFaqs(faqRes.data.data.slice(0, 5));
+        setTestimonials((testimonialRes.data.data || []).slice(0, 3));
+        setBlogs((blogRes.data.data || []).slice(0, 3));
+        setFaqs((faqRes.data.data || []).slice(0, 5));
       } catch (error) {
         console.log("Error fetching home page data:", error.message);
       } finally {
@@ -114,115 +134,185 @@ const Home = () => {
     fetchHomeData();
   }, []);
 
+  const handleNewsletter = (e) => {
+    e.preventDefault();
+    if (!newsletterEmail.trim()) return;
+    setSubscribed(true);
+    setNewsletterEmail("");
+  };
+
   return (
     <main>
       <HeroSection />
 
-      {/* Loan Categories Section */}
+      {/* Loan Categories */}
       <section className="section">
-        <h2 className="section-title">Explore Our Loan Categories</h2>
-        <p className="section-subtitle">
-          Choose from a variety of loan options designed to meet every financial need.
-        </p>
-        <div className="container card-grid">
-          {loanCategories.map((loan) => (
-            <LoanCard key={loan.title} {...loan} />
-          ))}
-        </div>
-      </section>
-
-      {/* Why Choose Us / Features Section */}
-      <section className="section section-gray">
-        <h2 className="section-title">Why Choose FinanceHub</h2>
-        <p className="section-subtitle">
-          We make borrowing simple, transparent and stress free for everyone.
-        </p>
-        <div className="container card-grid">
-          {features.map((feature) => (
-            <FeatureCard key={feature.title} {...feature} />
-          ))}
-        </div>
-      </section>
-
-      {/* How It Works Section */}
-      <section className="section">
-        <h2 className="section-title">How It Works</h2>
-        <p className="section-subtitle">Getting a loan with us takes just four simple steps.</p>
-        <div className="container how-it-works-grid">
-          {howItWorks.map((item) => (
-            <div className="how-it-works-card" key={item.step}>
-              <div className="how-step-number">{item.step}</div>
-              <h4>{item.title}</h4>
-              <p>{item.description}</p>
+        <div className="container">
+          <div className="section-header-row">
+            <div>
+              <span className="section-eyebrow">Loan Products</span>
+              <h2 className="section-title">Tailored credit for every milestone</h2>
+              <p className="section-subtitle">
+                Flexible loan structures with clear interest rates and zero hidden prepayment surprises.
+              </p>
             </div>
-          ))}
-        </div>
-      </section>
+            <Link to="/personal-loan" className="btn-outline">
+              Compare rates <ArrowForwardIcon sx={{ fontSize: 16 }} />
+            </Link>
+          </div>
 
-      {/* EMI Calculator Preview Section */}
-      <section className="section section-gray">
-        <h2 className="section-title">Calculate Your EMI</h2>
-        <p className="section-subtitle">
-          Get an instant estimate of your monthly installment before you apply.
-        </p>
-        <EmiCalculator />
-        <div className="emi-cta">
-          <Link to="/emi-calculator" className="btn-primary">
-            Open Full Calculator
-          </Link>
-        </div>
-      </section>
-
-      {/* Testimonials Section */}
-      <section className="section">
-        <h2 className="section-title">What Our Customers Say</h2>
-        <p className="section-subtitle">Real stories from people we've helped finance their goals.</p>
-        {loading ? (
-          <Loader message="Loading testimonials..." />
-        ) : (
-          <div className="container card-grid">
-            {testimonials.map((testimonial) => (
-              <TestimonialCard key={testimonial._id} testimonial={testimonial} />
+          <div className="card-grid">
+            {loanCategories.map((loan) => (
+              <LoanCard key={loan.title} {...loan} />
             ))}
           </div>
-        )}
-      </section>
-
-      {/* Latest Blogs Section */}
-      <section className="section section-gray">
-        <h2 className="section-title">Latest From Our Blog</h2>
-        <p className="section-subtitle">Tips, guides and insights to help you manage your finances better.</p>
-        {loading ? (
-          <Loader message="Loading blogs..." />
-        ) : (
-          <div className="container card-grid">
-            {blogs.map((blog) => (
-              <BlogCard key={blog._id} blog={blog} />
-            ))}
-          </div>
-        )}
-        <div className="emi-cta">
-          <Link to="/blog" className="btn-primary">
-            View All Blogs
-          </Link>
         </div>
       </section>
 
-      {/* FAQ Section */}
-      <section className="section">
-        <h2 className="section-title">Frequently Asked Questions</h2>
-        <p className="section-subtitle">Answers to some of the most common questions we get.</p>
-        {!loading && faqs.length > 0 && <FaqAccordion faqs={faqs} />}
+      {/* Why FinanceHub */}
+      <section className="section section-gray">
+        <div className="container">
+          <div className="section-header-row">
+            <div>
+              <span className="section-eyebrow">Why FinanceHub</span>
+              <h2 className="section-title">Built on transparent underwriting</h2>
+              <p className="section-subtitle">
+                Every offer breaks down principal, total interest, and monthly EMI before you accept.
+              </p>
+            </div>
+          </div>
+
+          <div className="card-grid">
+            {features.map((feature) => (
+              <FeatureCard key={feature.title} {...feature} />
+            ))}
+          </div>
+        </div>
       </section>
 
-      {/* Newsletter Section */}
-      <section className="section newsletter-section">
-        <h2>Subscribe to Our Newsletter</h2>
-        <p>Get the latest finance tips and loan offers delivered to your inbox.</p>
-        <form className="newsletter-form" onSubmit={(e) => e.preventDefault()}>
-          <input type="email" placeholder="Enter your email address" required />
-          <button type="submit" className="btn-primary">Subscribe</button>
-        </form>
+      {/* How It Works */}
+      <section className="section">
+        <div className="container">
+          <div className="section-header-row">
+            <div>
+              <span className="section-eyebrow">Process</span>
+              <h2 className="section-title">From application to disbursal in four steps</h2>
+            </div>
+            <Link to="/loan-tracker" className="btn-ghost">
+              Track existing application →
+            </Link>
+          </div>
+
+          <div className="how-it-works-grid">
+            {howItWorks.map((item) => (
+              <div className="how-it-works-card" key={item.step}>
+                <span className="how-step-index">{item.step}</span>
+                <h4>{item.title}</h4>
+                <p>{item.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Interactive EMI Calculator */}
+      <section className="section section-gray">
+        <div className="container">
+          <div style={{ textAlign: "center", marginBottom: 36 }}>
+            <span className="section-eyebrow">Repayment Planner</span>
+            <h2 className="section-title section-title-center">Calculate your monthly EMI</h2>
+            <p className="section-subtitle section-subtitle-center">
+              Adjust loan amount, rate, and tenure to preview exact monthly installments and total interest.
+            </p>
+          </div>
+          <EmiCalculator />
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="section">
+        <div className="container">
+          <div className="section-header-row">
+            <div>
+              <span className="section-eyebrow">Customer Stories</span>
+              <h2 className="section-title">Trusted by borrowers nationwide</h2>
+            </div>
+          </div>
+
+          {loading ? (
+            <Loader message="Loading customer stories..." />
+          ) : (
+            <div className="card-grid-3">
+              {testimonials.map((testimonial) => (
+                <TestimonialCard key={testimonial._id} testimonial={testimonial} />
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Latest Resources */}
+      <section className="section section-gray">
+        <div className="container">
+          <div className="section-header-row">
+            <div>
+              <span className="section-eyebrow">Financial Guides</span>
+              <h2 className="section-title">Latest from FinanceHub Resources</h2>
+            </div>
+            <Link to="/blog" className="btn-outline">
+              All articles <ArrowForwardIcon sx={{ fontSize: 16 }} />
+            </Link>
+          </div>
+
+          {loading ? (
+            <Loader message="Loading articles..." />
+          ) : (
+            <div className="card-grid-3">
+              {blogs.map((blog) => (
+                <BlogCard key={blog._id} blog={blog} />
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* FAQs */}
+      <section className="section">
+        <div className="container">
+          <div style={{ textAlign: "center", marginBottom: 36 }}>
+            <span className="section-eyebrow">Support</span>
+            <h2 className="section-title section-title-center">Frequently asked questions</h2>
+            <p className="section-subtitle section-subtitle-center">
+              Clear answers about eligibility, interest rates, and application tracking.
+            </p>
+          </div>
+          {!loading && faqs.length > 0 && <FaqAccordion faqs={faqs} />}
+        </div>
+      </section>
+
+      {/* CTA + Newsletter */}
+      <section className="section home-cta-wrap">
+        <div className="container">
+          <div className="newsletter-banner">
+            <div className="newsletter-banner-copy">
+              <span className="newsletter-kicker">Stay Informed</span>
+              <h2>Get rate updates & practical credit guides</h2>
+              <p>Monthly personal finance insights with zero spam. Unsubscribe anytime.</p>
+            </div>
+            <form className="newsletter-form" onSubmit={handleNewsletter}>
+              <input
+                type="email"
+                placeholder="you@example.com"
+                value={newsletterEmail}
+                onChange={(e) => setNewsletterEmail(e.target.value)}
+                required
+              />
+              <button type="submit" className="btn-accent">
+                {subscribed ? "Subscribed ✓" : "Subscribe"}
+              </button>
+            </form>
+          </div>
+        </div>
       </section>
     </main>
   );

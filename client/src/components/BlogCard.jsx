@@ -1,40 +1,40 @@
-// Reusable Blog Card Component
-// Used on the Home page preview and the full Blog page
-
 import { Link } from "react-router-dom";
+import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import "../css/BlogCard.css";
 
 const BlogCard = ({ blog }) => {
-  // Helper function to format the date nicely, e.g. "12 Jan 2026"
   const formatDate = (dateString) => {
     const date = new Date(dateString);
     return date.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
   };
 
   return (
-    <div className="blog-card">
-      <div
-        className="blog-card-image"
-        style={{
-          backgroundImage: blog.coverImage ? `url(${blog.coverImage})` : "none",
-        }}
-      >
-        {!blog.coverImage && <span>{blog.category}</span>}
-      </div>
+    <article className="blog-card">
+      {blog.coverImage ? (
+        <div
+          className="blog-card-image"
+          style={{ backgroundImage: `url(${blog.coverImage})` }}
+        />
+      ) : (
+        <div className="blog-card-accent-bar" />
+      )}
 
       <div className="blog-card-body">
-        <span className="blog-card-category">{blog.category}</span>
+        <div className="blog-card-meta-top">
+          <span className="blog-card-category">{blog.category}</span>
+          <span className="blog-card-date">{formatDate(blog.createdAt)}</span>
+        </div>
         <h4>{blog.title}</h4>
         <p>{blog.summary}</p>
 
         <div className="blog-card-footer">
-          <span>{formatDate(blog.createdAt)}</span>
+          <span className="blog-card-author">{blog.author || "FinanceHub Editorial"}</span>
           <Link to={`/blog/${blog._id}`} className="blog-read-more">
-            Read More
+            Read article <ArrowForwardIcon sx={{ fontSize: 15 }} />
           </Link>
         </div>
       </div>
-    </div>
+    </article>
   );
 };
 

@@ -5,6 +5,12 @@ const mongoose = require("mongoose");
 
 const loanApplicationSchema = new mongoose.Schema(
   {
+    // Links the application to a registered user when submitted while authenticated
+    user: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      default: null,
+    },
     // A human friendly application number, e.g. FH2026001
     // Users use this number on the Loan Tracker page
     applicationNumber: {
