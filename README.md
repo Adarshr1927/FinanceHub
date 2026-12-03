@@ -3,6 +3,11 @@
 A full-stack MERN (MongoDB, Express, React, Node.js) website for a personal loan
 and finance company, built with CSS, React Router DOM, Axios and Mongoose.
 
+## Live Links
+- **Live Website (Frontend):** https://financehub-inky.vercel.app
+- **Backend API:** https://financehub-j908.onrender.com
+- **API Health Check:** https://financehub-j908.onrender.com/api/health
+
 ## Tech Stack
 - MongoDB + Mongoose
 - Express.js
